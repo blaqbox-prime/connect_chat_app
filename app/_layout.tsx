@@ -2,14 +2,21 @@ import { SplashScreen, Stack } from 'expo-router';
 
 import { SessionProvider, useSession } from '../lib/auth-context';
 
+import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
+import '@/global.css';
+
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   return (
-    <SessionProvider>
+    
+    <GluestackUIProvider mode="dark">
+      <SessionProvider>
       <SplashScreenController />
       <RootNavigator />
     </SessionProvider>
+    </GluestackUIProvider>
+  
   );
 }
 
@@ -27,7 +34,7 @@ function RootNavigator() {
   const { session } = useSession();
 
   return (
-    <Stack>
+    <Stack screenOptions={{ headerShown: false }}>
       <Stack.Protected guard={!!session}>
         <Stack.Screen name="(tabs)" />
       </Stack.Protected>
